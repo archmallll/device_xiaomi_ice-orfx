@@ -20,3 +20,7 @@ Display | 720 x 1600 pixels, 20:9 ratio, 6.52 inches, IPS LCD
 ## Device picture
 
 ![Xiaomi Redmi A1 / Redmi A1+ / POCO C50](https://www.eourmart.com/cdn/shop/products/BlackA1B.png?v=1665225702&width=1445&utm_source=chatgpt.com "Xiaomi Redmi A1 / Redmi A1+ / POCO C50")
+
+### Credits
+- Thanks to [@boedhack99](https://github.com/boedhack99) for the base tree
+- **OrangeFox Recovery Project** & **TWRP** team
