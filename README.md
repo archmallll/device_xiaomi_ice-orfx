@@ -1,5 +1,5 @@
 Device Configuration for Xiaomi Redmi A1 / A1+ / POCO C50
-======================================================
+====================================================== 
 
 Xiaomi Redmi A1, Redmi A1+ and POCO C50 (codenamed _"ice"_) are entry-level smartphones from Xiaomi.
 Devices were announced and released in September 2022.
