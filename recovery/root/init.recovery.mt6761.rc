@@ -7,10 +7,13 @@ on init
     setprop sys.usb.ffs.aio_compat 1
 
 on fs
-    wait /dev/block/platform/bootdevice
+    wait /dev/block/platform/bootdevice 10
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
     install_keyring
     start mtk.plpath.utils.link
+    # Tunggu maksimal 5 detik agar tidak race condition atau freeze saat boot
+    wait /dev/block/mapper/pl_a 5
+    wait /dev/block/mapper/pl_b 5
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
 
@@ -23,12 +26,11 @@ on boot
     mkdir /tmp/flashlight 0777 root root
     symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /tmp/flashlight/brightness
 
-    # Mulai HAL pendukung & ADB
+    # Mulai health HAL & aktifkan USB ADB
     start health-hal-2-1
-    start vendor.keymaster-4-1
-    start vendor.gatekeeper-1-0
     setprop sys.usb.config adb
 
+# Picu Keymaster & Gatekeeper hanya setelah hwservicemanager siap
 on property:hwservicemanager.ready=true
     start vendor.keymaster-4-1
     start vendor.gatekeeper-1-0
@@ -45,6 +47,10 @@ on property:twrp.decrypt.done=true
     stop vendor.keymaster-4-1
     stop vendor.gatekeeper-1-0
 
+on property:twrp.all.users.decrypted=true
+    stop vendor.keymaster-4-1
+    stop vendor.gatekeeper-1-0
+
 # --- Services ---
 
 service mtk.plpath.utils.link /system/bin/mtk_plpath_utils
@@ -55,12 +61,12 @@ service mtk.plpath.utils.link /system/bin/mtk_plpath_utils
     oneshot
     seclabel u:r:recovery:s0
 
+# Tanpa oneshot agar init bisa mencoba ulang bila teei_daemon belum siap
 service vendor.keymaster-4-1 /vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod
     class early_hal
     user root
     group root drmrpc
     disabled
-    oneshot
     seclabel u:r:recovery:s0
 
 service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
@@ -68,10 +74,10 @@ service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-ser
     user root
     group root
     disabled
-    oneshot
     seclabel u:r:recovery:s0
 
-# Ubah path ke /system/bin/hw/ jika binary health@2.1 ada di recovery/root/system/bin/hw/
+# Hapus blok ini jika file .rc bawaan health@2.1 sudah ada di recovery/root/*/etc/init/
+# Sesuaikan /vendor/bin/hw/ ke /system/bin/hw/ jika binary aslinya berada di sana
 service health-hal-2-1 /vendor/bin/hw/android.hardware.health@2.1-service
     class hal
     user root
