@@ -1,87 +1,59 @@
 #
-# Copyright (C) 2022 The LineageOS Project
+# Copyright (C) 2026 The Android Open Source Project
 #
 # SPDX-License-Identifier: Apache-2.0
 #
 
-LOCAL_PATH := device/xiaomi/ice
+DEVICE_PATH := device/xiaomi/ice
 
-# Enable Virtual A/B OTA
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression_retrofit.mk)
-
-# Configure emulated_storage.mk
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-
-ENABLE_VIRTUAL_AB := true
-
-AB_OTA_POSTINSTALL_CONFIG += \
-    RUN_POSTINSTALL_system=true \
-    POSTINSTALL_PATH_system=system/bin/mtk_plpath_utils \
-    FILESYSTEM_TYPE_system=ext4 \
-    POSTINSTALL_OPTIONAL_system=true
-
-PRODUCT_PACKAGES += \
-    otapreopt_script \
-    cppreopts.sh \
-
-# Dynamic Partitions
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
-
-# API
-PRODUCT_TARGET_VNDK_VERSION := 31
+# API Level (Android 12 / 12.1)
 PRODUCT_SHIPPING_API_LEVEL := 31
 
-# Boot control HAL
+# Dynamic Partitions & Virtual A/B
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_BUILD_SUPER_PARTITION := false
+ENABLE_VIRTUAL_AB := true
+AB_OTA_UPDATER := true
+
+# Jika manifest PBRP tidak memiliki virtual_ab_ota.mk, hapus baris inherit ini
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+
+# Boot Control HAL & Virtual A/B Tools
 PRODUCT_PACKAGES += \
     android.hardware.boot@1.2-mtkimpl \
-    android.hardware.boot@1.2-mtkimpl.recovery
-
-PRODUCT_PACKAGES_DEBUG += \
-    bootctl
+    android.hardware.boot@1.2-service \
+    bootctrl.mt6761 \
+    mtk_plpath_utils \
+    mtk_plpath_utils.recovery \
+    update_engine \
+    update_engine_sideload \
+    update_verifier \
+    otapreopt_script \
+    checkpoint_gc
 
 # Fastbootd
 PRODUCT_PACKAGES += \
-    android.hardware.fastboot@1.0-impl-mock \
     fastbootd
 
-# Health Hal
+# Health HAL
 PRODUCT_PACKAGES += \
+    android.hardware.health@2.1 \
     android.hardware.health@2.1-impl \
     android.hardware.health@2.1-service
 
-# Keymaster
+# Keymaster, Keystore2, Keymint & Gatekeeper (FBE / Beanpod TEE)
+# Catatan: relink library tetap didefinisikan di BoardConfig.mk
 PRODUCT_PACKAGES += \
-    android.hardware.keymaster@4.1
-
-# Keystore Hal
-PRODUCT_PACKAGES += \
-    android.system.keystore2
-
-# Security
-PRODUCT_PACKAGES += \
+    android.hardware.keymaster@4.1 \
+    android.system.keystore2 \
     android.hardware.security.keymint \
     android.hardware.security.secureclock \
-    android.hardware.security.sharedsecret
+    android.hardware.security.sharedsecret \
+    android.hardware.gatekeeper@1.0 \
+    android.hardware.gatekeeper@1.0-impl
 
-# Soong namespaces
-PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
-
-# Update engine
-PRODUCT_PACKAGES += \
-    update_engine \
-    update_engine_sideload \
-    update_verifier
-
-PRODUCT_PACKAGES_DEBUG += \
-    update_engine_client
-
-# Mtk plpath utils
-PRODUCT_PACKAGES += \
-    mtk_plpath_utils \
-    mtk_plpath_utils.recovery
-
-# Blacklist
-PRODUCT_SYSTEM_PROPERTY_BLACKLIST += \
-    ro.bootimage.build.date.utc \
-    ro.build.date.utc
+# Default properties (USB ConfigFS & ADB untuk recovery)
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    sys.usb.configfs=1
