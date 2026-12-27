@@ -132,6 +132,17 @@ TARGET_USES_MKE2FS := true
 # Hack depends
 ALLOW_MISSING_DEPENDENCIES := true
 
+# Additional configs (Relink libraries for Beanpod Keymaster 4.1)
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.keymaster@4.1.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster4.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster41.so
+
+TARGET_RECOVERY_DEVICE_MODULES += \
+    android.hardware.keymaster@4.1 \
+    libkeymaster4 \
+    libkeymaster41
+
 # OrangeFox configs
 include $(DEVICE_PATH)/fox_ice.mk
 
