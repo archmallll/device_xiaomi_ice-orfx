@@ -18,7 +18,6 @@ OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
 # A/B partitioning (recovery-as-boot)
-export FOX_VIRTUAL_AB_DEVICE := 1
 OF_ENABLE_ALL_PARTITION_TOOLS := 1
 
 # Flashlight & LEDs (symlink dibuat di init.recovery.mt6761.rc)
