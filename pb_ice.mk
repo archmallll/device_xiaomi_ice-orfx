@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Konfigurasi dasar produk AOSP (sesuai arsitektur 32-bit ARM pada ice)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
+
 # Inherit PBRP common configuration
 $(call inherit-product, vendor/pb/config/common.mk)
 
