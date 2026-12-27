@@ -113,8 +113,6 @@ TW_INCLUDE_RESETPROP := true
 
 # TWRP Configs
 RECOVERY_SDCARD_ON_DATA := true
-OF_FLASHLIGHT_ENABLE := 1
-OF_FL_PATH1 := /dev/flashlight
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_DEFAULT_BRIGHTNESS := 1200
 TW_EXCLUDE_DEFAULT_USB_INIT := true
@@ -122,7 +120,7 @@ TW_EXCLUDE_APEX := true
 TW_EXTRA_LANGUAGES := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_NO_SCREEN_BLANK := true
-TW_SCREEN_BLANK_ON_BOOT := true
+# TW_SCREEN_BLANK_ON_BOOT := true
 TW_THEME := portrait_hdpi
 TW_USE_TOOLBOX := true
 TW_Y_OFFSET := 0
