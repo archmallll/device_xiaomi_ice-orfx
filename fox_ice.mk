@@ -10,14 +10,15 @@ OF_STATUS_H := 64
 OF_STATUS_INDENT_LEFT := 32
 OF_STATUS_INDENT_RIGHT := 32
 OF_ALLOW_DISABLE_NAVBAR := 0
-OF_CLOCK_POS := 1 # Left & Right
+# Clock position: 1 = Left & Right
+OF_CLOCK_POS := 1
 
 # MIUI & Custom ROMs
 OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
 # A/B partitioning (recovery-as-boot)
-OF_VIRTUAL_AB_DEVICE := 1
+export FOX_VIRTUAL_AB_DEVICE := 1
 OF_ENABLE_ALL_PARTITION_TOOLS := 1
 
 # Flashlight & LEDs (symlink dibuat di init.recovery.mt6761.rc)
