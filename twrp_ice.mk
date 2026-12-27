@@ -18,7 +18,6 @@ $(call inherit-product, device/xiaomi/ice/device.mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
 # Product Specifics
-OF_MAINTAINER := Malnarchy
 
 PRODUCT_NAME := twrp_ice
 PRODUCT_DEVICE := ice
