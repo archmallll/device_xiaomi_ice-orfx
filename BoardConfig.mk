@@ -131,3 +131,7 @@ TARGET_USES_MKE2FS := true
 
 # Hack depends
 ALLOW_MISSING_DEPENDENCIES := true
+
+# OrangeFox configs
+include $(DEVICE_PATH)/fox_ice.mk
+
