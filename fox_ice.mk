@@ -1,8 +1,9 @@
 # OrangeFox maintainer - this will be shown on about screen
-OF_MAINTAINER := malnarchy
+OF_MAINTAINER="github.com/malnarchy"
 
 # Target device assert (match TARGET_OTA_ASSERT_DEVICE)
-OF_TARGET_DEVICES := ice,snow
+FOX_TARGET_DEVICES := ice,snow
+FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
 
 # Screen settings (720x1600 HD+, waterdrop notch)
 OF_SCREEN_H := 1600
@@ -18,6 +19,7 @@ OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
 # A/B partitioning (recovery-as-boot)
+FOX_VIRTUAL_AB_DEVICE=1
 OF_ENABLE_ALL_PARTITION_TOOLS := 1
 
 # Flashlight & LEDs (symlink dibuat di init.recovery.mt6761.rc)
