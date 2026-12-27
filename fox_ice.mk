@@ -1,5 +1,5 @@
 # OrangeFox maintainer - this will be shown on about screen
-OF_MAINTAINER="github.com/malnarchy"
+OF_MAINTAINER=github.com/malnarchy
 
 # Target device assert (match TARGET_OTA_ASSERT_DEVICE)
 FOX_TARGET_DEVICES := ice,snow
