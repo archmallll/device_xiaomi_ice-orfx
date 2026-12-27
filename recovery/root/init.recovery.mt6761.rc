@@ -24,7 +24,7 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
-# FSTAB_RAW2(lk2,bootloader2) of fstab.in.emmc, but without bootloader2 mount point
+    # FSTAB_RAW2(lk2,bootloader2) of fstab.in.emmc, but without bootloader2 mount point
     symlink /dev/block/by-name/lk1 /dev/block/by-name/bootloader1
     symlink /dev/block/by-name/lk2 /dev/block/by-name/bootloader2
 
@@ -47,6 +47,7 @@ on property:vendor.mtk.boot1_linkb=1
 on property:vendor.mtk.boot1_linkc=1
     symlink /dev/block/sdc /dev/block/mmcblk0boot1
 
+on post-fs
     exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
     start mtk.plpath.utils.link
 
@@ -121,8 +122,8 @@ on property:twrp.decrypt.done=true && property:twrp.all.users.decrypted=true
     stop vendor.gatekeeper-1-0
 
 on boot
-    mkdir /dev/flashlight 0755 root root
-    symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /dev/flashlight/brightness
+    mkdir /tmp/flashlight 0755 root root
+    symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /tmp/flashlight/brightness
     chmod 0666 /sys/devices/platform/flashlights_ocp8132/torch_brightness
     start health-hal-2-1
     setprop sys.usb.config adb
