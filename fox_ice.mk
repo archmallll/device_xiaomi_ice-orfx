@@ -1,15 +1,16 @@
 # OrangeFox maintainer - this will be shown on about screen
 OF_MAINTAINER=github.com/malnarchy
+FOX_VANILLA_BUILD=1
 
 # Target device assert (match TARGET_OTA_ASSERT_DEVICE)
 FOX_TARGET_DEVICES := ice,snow
-FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
+FOX_MAINTAINER_PATCH_VERSION := $(shell date +"%Y%m%d")
 
 # Screen settings (720x1600 HD+, waterdrop notch)
-OF_SCREEN_H := 1600
-OF_STATUS_H := 64
-OF_STATUS_INDENT_LEFT := 32
-OF_STATUS_INDENT_RIGHT := 32
+OF_SCREEN_H := 2400
+OF_STATUS_H := 80
+OF_STATUS_INDENT_LEFT := 48
+OF_STATUS_INDENT_RIGHT := 48
 OF_ALLOW_DISABLE_NAVBAR := 0
 # Clock position: 1 = Left & Right
 OF_CLOCK_POS := 1
