@@ -3,22 +3,57 @@ import /microtrust.rc
 on init
     # Khusus 32-bit ARM (tanpa lib64)
     export LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw:/system/lib/hw
-    setprop sys.usb.configfs 1
     setprop sys.usb.ffs.aio_compat 1
 
+on early-init
+    start adbd
+
 on fs
-    wait /dev/block/platform/bootdevice 10
-    symlink /dev/block/platform/bootdevice /dev/block/bootdevice
     install_keyring
-    start mtk.plpath.utils.link
-    # Tunggu maksimal 5 detik agar tidak race condition atau freeze saat boot
-    wait /dev/block/mapper/pl_a 5
-    wait /dev/block/mapper/pl_b 5
-    symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
-    symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
 
 on post-fs
+    mount tmpfs tmpfs /tmp remount size=1G
+    start fix_tmp_repack
     start boot-hal-1-2
+
+    # Support A/B feature for emmc boot region
+    symlink /dev/block/sda /dev/block/mmcblk0boot0
+    symlink /dev/block/sdb /dev/block/mmcblk0boot1
+    symlink /dev/block/mmcblk0boot0 /dev/block/platform/bootdevice/by-name/preloader_a
+    symlink /dev/block/mmcblk0boot1 /dev/block/platform/bootdevice/by-name/preloader_b
+    symlink /dev/block/mmcblk0boot0 /dev/block/by-name/preloader_a
+    symlink /dev/block/mmcblk0boot1 /dev/block/by-name/preloader_b
+
+    symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
+    symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
+    symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
+    symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
+
+    # FSTAB_RAW2(lk2,bootloader2) of fstab.in.emmc, but without bootloader2 mount point
+    symlink /dev/block/by-name/lk1 /dev/block/by-name/bootloader1
+    symlink /dev/block/by-name/lk2 /dev/block/by-name/bootloader2
+
+    exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
+    start mtk.plpath.utils.link
+
+# Fix ro.vendor.mtk_ufs_support remove issue of recovery mode
+on property:vendor.mtk.boot0_linka=1
+    symlink /dev/block/sda /dev/block/mmcblk0boot0
+
+on property:vendor.mtk.boot0_linkb=1
+    symlink /dev/block/sdb /dev/block/mmcblk0boot0
+
+on property:vendor.mtk.boot0_linkc=1
+    symlink /dev/block/sdc /dev/block/mmcblk0boot0
+
+on property:vendor.mtk.boot1_linka=1
+    symlink /dev/block/sda /dev/block/mmcblk0boot1
+
+on property:vendor.mtk.boot1_linkb=1
+    symlink /dev/block/sdb /dev/block/mmcblk0boot1
+
+on property:vendor.mtk.boot1_linkc=1
+    symlink /dev/block/sdc /dev/block/mmcblk0boot1
 
 on boot
     # Senter / Torch (flashlights_ocp8132)
@@ -57,6 +92,14 @@ service mtk.plpath.utils.link /system/bin/mtk_plpath_utils
     class main
     user root
     group root system
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service fix_tmp_repack /system/bin/sh /system/bin/fix_tmp_repack.sh --boot
+    class core
+    user root
+    group root
     disabled
     oneshot
     seclabel u:r:recovery:s0
