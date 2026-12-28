@@ -126,4 +126,4 @@ on boot
     symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /tmp/flashlight/brightness
     chmod 0666 /sys/devices/platform/flashlights_ocp8132/torch_brightness
     start health-hal-2-1
-    setprop sys.usb.config adb
+    setprop sys.usb.config mtp,adb

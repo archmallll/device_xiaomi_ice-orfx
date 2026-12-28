@@ -42,5 +42,5 @@
 /spmfw              emmc      /dev/block/by-name/spmfw                                              flags=display="spmfw"
 
 # Removable storage
-/external_sd        auto      /devices/platform/externdevice*                                       flags=display="MicroSD Card";storage;wipeingui;removable;fsflags="utf8"
+/external_sd        auto      /dev/block/mmcblk1p1                                                  flags=display="MicroSD Card";storage;wipeingui;removable;fsflags="utf8"
 /usb-otg            auto      /devices/platform/mt_usb*                                             flags=display="USB-Storage";storage;wipeingui;removable;fsflags="utf8"
